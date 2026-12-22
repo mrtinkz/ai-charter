@@ -12,15 +12,15 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Does this charter want AI to slow down?',
-    a: 'No. It asks for faster, more open AI development, paired with disclosure. The charter\'s view is that AI should be sped up to find its own deficiencies and fix them, not paused while problems go unaddressed.',
+    a: 'No. AI development should speed up, not slow down. Faster development and wider use reveal deficiencies sooner, while disclosure makes those deficiencies visible and helps people fix them.',
   },
   {
     q: 'Why disclosure instead of stricter review before release?',
-    a: 'Slow review adds cost and delay without guaranteeing safety, and it favors whoever can afford the longest legal process. Disclosure works differently: a model states up front what it can decide, what it was trained on, and what has already gone wrong. That is checkable by anyone, immediately, the way a nutrition label works.',
+    a: 'Disclosure is the charter\'s primary safeguard because it remains open, inspectable, and fast. A model must state what it can decide, what it was trained on, and what has already gone wrong. Additional review must be targeted, time-bounded, evidence-based, and necessary for a specific risk.',
   },
   {
     q: 'What does certification actually certify?',
-    a: 'A certification is a small contract about one model or specialized agent, and one version: who owns it and where it originates, what it is capable of (text, image, audio, video, embeddings), its training parameter scale, whether it fingerprints its output, whether it is active, whether it makes agentic decisions on its own, what it was trained on, and any unintended consequences already on record. It can be downloaded, shared, and re-uploaded elsewhere to render the same information.',
+    a: 'A certification is a small contract about one model or specialized agent, and one version: who owns it and where it originates, what it is capable of (text, image, audio, video, embeddings), its training parameter scale, how it fingerprints its output, whether it is active, whether it makes agentic decisions on its own, what it was trained on, and any unintended consequences already on record. It can be downloaded, shared, and re-uploaded elsewhere to render the same information.',
   },
   {
     q: 'Why do certifications use hazard icons like HAZMAT placards?',
@@ -28,7 +28,15 @@ const FAQ_ITEMS = [
   },
   {
     q: 'What is the 1:8 to 1:15 human in the loop ratio about?',
-    a: 'It is a suggested range for how many AI agents one human overseer can reasonably supervise at once. Below the range, oversight is likely too thin. Above it, a single person is likely reviewing more decisions than they can meaningfully check.',
+    a: 'One human overseer must remain responsible for 8 to 15 AI agents. Fewer than eight means more focused oversight. More than fifteen may leave one person unable to review decisions meaningfully. Any variation must be documented and justified by autonomy, impact, failure rate, and review time.',
+  },
+  {
+    q: 'Why must models, agents, and autonomous bots self-disclose?',
+    a: 'Self-disclosure makes transparency part of the system, not a separate after-the-fact report. The system exposes a machine-readable certification, while its developer and operator remain responsible for publishing, updating, and verifying the information.',
+  },
+  {
+    q: 'Does source rights evidence prove that a training source could legally be used?',
+    a: 'No. It records an organization-declared observation, such as a permission or restriction declaration seen on a stated date. It does not grant a license, prove ownership, establish downstream use, or replace local legal review.',
   },
   {
     q: 'Why does the charter say data centers should not get tax breaks or land incentives?',

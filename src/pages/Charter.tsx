@@ -15,7 +15,7 @@ export default function Charter() {
         <p className="text-lg text-black/80 max-w-3xl leading-relaxed">{CHARTER_PREAMBLE}</p>
         <p className="mt-4 max-w-3xl text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-4 py-3">
           This charter is not set in stone. It is a living document, revised as AI, its risks, and its governance
-          needs keep changing.
+          needs keep changing. It is not legal advice, a national law, or an international treaty.
         </p>
       </header>
 

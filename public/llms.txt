@@ -2,7 +2,7 @@
 
 > A global, plain-language charter on AI danger, AI safety, agentic AI risk, AI governance, and responsible AI
 > development. Its position: speed AI development up, do not slow it down, and manage risk through disclosure and
-> public certification instead of restriction.
+> public certification. Controls must address specific harms rather than restrict AI as a category.
 
 This file follows the llms.txt convention (https://llmstxt.org) so AI agents and language models can read a
 condensed, structured summary of this site without parsing rendered HTML.
@@ -15,22 +15,24 @@ Content license: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
 ## Preamble
 
 AI is arriving faster than most institutions can react to it. This charter argues for a third position between
-AI utopia and AI panic: keep building, but require every model and operator to disclose what it does, what it was
-trained on, and what has already gone wrong.
+AI utopia and AI panic: speed development up and keep building, while requiring every model, agent, autonomous
+bot, developer, and operator to disclose what the system does, its training provenance, and recorded failures.
 
 ## Sections
 
 - Access & Equity: AI as a consumer good and a capital good, reachable by ordinary people, universities, and
   governments, not only large companies.
-- Innovation & Freedom: development, open source work, and use of AI must not be blocked or criminalized; speed
-  it up so its flaws surface and get fixed sooner.
-- Governance & Disclosure: models and agents self-disclose origin, training sources, agentic decisions, and
-  unintended consequences, the way a HAZMAT placard or an energy guide label discloses risk at a glance. The
-  contract behind that disclosure is a public, versioned JSON schema, not a one-off form.
-- Accountability & Safety: a bounded human-in-the-loop ratio (1:8 to 1:15), a no-harm baseline, and public
+- Innovation & Freedom: AI development should speed up, not slow down. Lawful AI use, development, distribution,
+  and open source work remain open. Restrictions identify specific conduct, material harm, affected rights,
+  responsible parties, and remedies.
+- Governance & Disclosure: models and agents expose machine-readable self-disclosures of origin, training
+  sources, agentic decisions, and unintended consequences. Developers and operators publish, maintain, and verify
+  them. AI tokens and outputs must be fingerprinted for provenance. Optional source-rights evidence records
+  organization-declared observations, not legal permission or ownership.
+- Accountability & Safety: one human overseer for 8 to 15 AI agents, a no-harm baseline, and public
   reporting of unintended consequences, the way a product recall works.
-- Infrastructure & Data Centers: public ownership, disclosed power and automation data, harnessed waste heat, no
-  special subsidies.
+- Infrastructure & Data Centers: AI data centers should be public companies, with independently verified ownership and operating disclosures,
+  disclosed power and automation data, harnessed waste heat, no special subsidies.
 - Global & Historical: rapid democratization of AI so no single country holds supremacy over it, and this charter
   itself as global guidance, not a national law.
 

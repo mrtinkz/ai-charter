@@ -8,9 +8,9 @@ export interface CharterSection {
 export const CHARTER_PREAMBLE =
   'AI is arriving faster than most institutions can react to it, and public debate about it swings between ' +
   'utopia and existential threat. This charter takes a third position: AI development should speed up, not slow ' +
-  'down, while every model, every agent, every physical autonomous bot, and every operator discloses what it ' +
-  'does, what it was trained on, and what has already gone wrong. Disclosure, not delay, is how a technology ' +
-  'moving this fast gets managed. What follows are the principles, grouped by theme.'
+  'down, with every model, agent, physical autonomous bot, developer, and operator disclosing what it ' +
+  'does, what it was trained on, and what has already gone wrong. Disclosure, verification, and accountable ' +
+  'ownership must grow with the technology. What follows are the principles, grouped by theme.'
 
 export const CHARTER_SECTIONS: CharterSection[] = [
   {
@@ -29,13 +29,14 @@ export const CHARTER_SECTIONS: CharterSection[] = [
     id: 'innovation-freedom',
     title: 'Innovation & Freedom',
     intro:
-      'Development itself should not be slowed, blocked, or criminalized. It should speed up so its flaws surface, and get fixed, sooner.',
+      'AI development should speed up, not slow down. Specific harmful conduct must remain accountable without blocking AI as a category.',
     articles: [
       'AI development should target consumer electronics, information technology hardware, and digital appliances, not stay confined to specialist systems.',
-      'AI development must not be limited in any capacity.',
+      'AI use, development, and distribution must remain open to companies, individuals, research institutions, and public bodies.',
       'Open-source development of AI must not be blocked.',
       'Use of AI must not be blocked.',
-      'The use, building, or distribution of AI must never be criminalized, for a company or an individual.',
+      'The use, development, or distribution of AI must not be prohibited merely because AI is involved. Restrictions must identify the specific conduct, material harm, affected rights, responsible party, and remedy.',
+      'Criminal liability must attach to defined harmful conduct and proven responsibility, not to AI technology, its developers, or its users as a category.',
       'AI development should speed up so it surfaces its own deficiencies sooner, and those deficiencies get fixed through efficient solutions rather than delay.',
       'AI should be applied first to focused, prioritized fields, such as finding cures for disease, before it automates already-obvious tasks.',
     ],
@@ -46,13 +47,14 @@ export const CHARTER_SECTIONS: CharterSection[] = [
     intro:
       "The tool for managing AI's risk is disclosure: a model, an agent, or a physical autonomous bot states plainly what it was trained on, what it decides, and what has already gone wrong.",
     articles: [
-      'AI tokens must be fingerprinted to protect intellectual property.',
-      'AI models, the agents built on them, and the physical autonomous bots they drive must self-disclose their origin, their training sources, and proof of that training, i.e., a certification.',
+      'AI tokens and outputs must be fingerprinted to protect intellectual property and establish provenance. Every certification must disclose the fingerprinting method and how it can be verified.',
+      'AI models, agents, and physical autonomous bots must expose machine-readable self-disclosures identifying their origin, version, training provenance, capabilities, decisions, and recorded incidents. Their developers and operators must publish, maintain, and verify those disclosures.',
       "A certification must disclose whether the model, agent, or physical autonomous bot is involved in decision-making, including the unintended consequences that decision could carry, the way a HAZMAT placard warns the public and first responders at a glance.",
       'Agentic decisions must be disclosed as decisions made by an agent, not presented as if a human made them.',
-      'Every AI model, agent, or physical autonomous bot should self-disclose, on a yearly basis, the categorization and sub-categorization of the decisions it made, filed publicly and accessible through right-of-information requests.',
-      'The destruction of knowledge, books or any other source, must be criminalized once that knowledge has been used to train an AI.',
+      'Every AI model, agent, or physical autonomous bot must self-disclose annually the categories and subcategories of decisions it made. Developers and operators must file that disclosure publicly and keep it accessible through right-of-information requests.',
+      'Knowledge, source materials, and provenance records required for certification, disclosure, or audit must be preserved. Intentional destruction or concealment that defeats verification or accountability is prohibited.',
       'All sources used to train an AI, such as books and datasets, must be disclosed.',
+      'Certifications may attach organization-declared evidence of rights declarations for each training source. Such evidence does not itself grant a license, prove ownership, or establish permission to use the source.',
       'Agentic bias in how information is surfaced or withheld must be disclosed.',
       'The risks of relying on AI, such as the loss of human analytical skill from overuse, must be disclosed, the way warning labels disclose the risks of alcohol or tobacco.',
       'Distillation, training a smaller model to copy a larger one, raises its own open questions that this charter does not attempt to resolve here.',
@@ -63,10 +65,10 @@ export const CHARTER_SECTIONS: CharterSection[] = [
     title: 'Accountability & Safety',
     intro: 'Oversight should scale with agents, and failures should be reported the moment they are found.',
     articles: [
-      'The ratio of AI agents to a human in the loop should stay between 1:8 and 1:15, so oversight remains meaningful in either direction.',
+      'One human overseer must remain responsible for 8 to 15 AI agents. Operators must document and justify any variation based on autonomy, impact, failure rate, and review time.',
       'Every AI agent, model, physical autonomous bot, or system must abide by core principles, starting with no harm.',
       'Unintended consequences and events must be reported, the same way a product recall or an internal ethics issue would be.',
-      "Threats should be managed through disclosure, not through slower, costlier review processes. If a system already discloses what it controls and why it was built that way, that disclosure is the safeguard, and company ethics carries it from there.",
+      'Disclosure is the primary safeguard for managing AI threats. Any added review must be targeted, time-bounded, evidence-based, and necessary for the specific risk.',
     ],
   },
   {
@@ -75,7 +77,9 @@ export const CHARTER_SECTIONS: CharterSection[] = [
     intro: 'The infrastructure behind AI should be as transparent as the models it powers.',
     articles: [
       'AI data centers should be public companies.',
+      'Public ownership and financial disclosure keep essential AI infrastructure accountable beyond private contracts and protect the public interest in concentrated compute, energy, and public resources.',
       'AI data centers should disclose their power grid usage, automation rates, and similar operating data.',
+      'AI data center disclosures must be independently verified and include ownership, governance, capacity concentration, public subsidies, incidents, and waste-heat recovery.',
       'Data centers should not be incentivized through land grants, tax credits, or similar subsidies.',
       'Data centers must harness their own waste heat rather than discard it.',
       'Every data center must disclose how much of its spend went to focused fields, such as disease research, versus automation fields.',

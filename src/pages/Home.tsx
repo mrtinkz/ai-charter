@@ -15,7 +15,7 @@ export default function Home() {
           A universal charter for AI, in plain language.
         </p>
         <p className="mt-4 text-lg text-black/70 max-w-2xl">
-          AI is moving fast, and the worry around it is real. This charter does not ask AI to slow down. It asks
+          AI is moving fast, and the worry around it is real. This charter says AI should speed up, not slow down. It asks
           for disclosure: who trained a model, agent, or autonomous bot, on what, who it decides for, and what
           happens when it gets something wrong. Global guidance, not a national policy.
         </p>

@@ -91,14 +91,49 @@
       "additionalProperties": true,
       "required": ["present", "method"],
       "properties": {
-        "present": { "type": "boolean", "description": "Whether output is fingerprinted or watermarked." },
-        "method": { "type": "string", "description": "How the fingerprint/watermark works. Empty when present is false." }
+        "present": { "type": "boolean", "description": "Charter-compliant new certifications use true. False remains readable for backward-compatible v1 files." },
+        "method": { "type": "string", "description": "How the fingerprint, signature, watermark, or equivalent method works and can be verified. Required to be non-empty when present is true." }
       },
-      "description": "Charter governance disclosure: AI tokens must be fingerprinted to protect intellectual property."
+      "allOf": [
+        {
+          "if": { "properties": { "present": { "const": true } }, "required": ["present"] },
+          "then": { "properties": { "method": { "minLength": 1 } } }
+        }
+      ],
+      "description": "Charter governance requirement: AI tokens and outputs must be fingerprinted to protect intellectual property and establish provenance."
     },
     "trainingSources": {
       "type": "string",
       "description": "Disclosure of the sources used to train the model or agent."
+    },
+    "sourceRightsEvidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["sourceId", "intendedUse", "declarationState", "observedAt", "declaredBy"],
+        "properties": {
+          "sourceId": { "type": "string", "minLength": 1, "description": "Stable identifier used by the certification holder to connect the evidence to a disclosed source." },
+          "intendedUse": { "type": "string", "minLength": 1, "description": "Purpose for which the source was acquired or reviewed, such as model training or evaluation." },
+          "declarationState": {
+            "enum": ["permission-declared", "restriction-declared", "no-declaration-found", "indeterminate", "not-applicable"],
+            "description": "Organization-declared observation. No state grants a license, proves ownership, or confirms lawful use."
+          },
+          "observedAt": { "type": "string", "format": "date", "description": "Date the declaration was observed, YYYY-MM-DD." },
+          "declaredBy": { "type": "string", "minLength": 1, "description": "Organization or role making the declaration." },
+          "integrity": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": ["algorithm", "value"],
+            "properties": {
+              "algorithm": { "type": "string", "minLength": 1, "description": "Hash or signature algorithm used by the issuer." },
+              "value": { "type": "string", "minLength": 1, "description": "Hash or signature value. The registry does not automatically verify it." }
+            }
+          },
+          "url": { "type": "string", "format": "uri", "pattern": "^https://", "description": "Optional HTTPS reference rendered as text, never fetched or embedded by the registry." }
+        }
+      },
+      "description": "Optional organization-declared source-rights evidence. It is not legal proof, a license, or permission to use a source."
     },
     "agenticDecisionMaking": {
       "type": "boolean",

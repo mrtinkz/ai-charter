@@ -169,6 +169,36 @@ export default function CertificationCard({ cert, isSample }: { cert: Certificat
         </div>
       )}
 
+      {cert.sourceRightsEvidence && cert.sourceRightsEvidence.length > 0 && (
+        <section className="mt-5 border border-amber-200 bg-amber-50 rounded-lg p-4">
+          <h4 className="text-sm font-semibold m-0">Source rights evidence</h4>
+          <p className="text-xs text-amber-900 m-0 mt-1">
+            Organization-declared observations. Not legal proof, a license, or permission to use a source.
+          </p>
+          <ul className="flex flex-col gap-3 list-none p-0 m-0 mt-3">
+            {cert.sourceRightsEvidence.map((evidence, index) => (
+              <li
+                key={`${evidence.sourceId}-${evidence.observedAt}-${index}`}
+                className="border-t border-amber-200 first:border-t-0 pt-3 first:pt-0"
+              >
+                <p className="text-sm font-medium m-0">{evidence.sourceId}</p>
+                <p className="text-sm text-black/70 m-0">
+                  {evidence.declarationState.replaceAll('-', ' ')} on {evidence.observedAt}
+                </p>
+                <p className="text-sm text-black/70 m-0">Intended use: {evidence.intendedUse}</p>
+                <p className="text-sm text-black/70 m-0">Declared by: {evidence.declaredBy}</p>
+                {evidence.integrity && (
+                  <p className="text-xs text-black/60 m-0 break-words">
+                    Integrity: {evidence.integrity.algorithm} {evidence.integrity.value}
+                  </p>
+                )}
+                {evidence.url && <p className="text-xs text-black/60 m-0 break-words">{evidence.url}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <dl className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
         <div>
           <dt className="text-black/60">Training parameter scale</dt>
@@ -176,8 +206,8 @@ export default function CertificationCard({ cert, isSample }: { cert: Certificat
         </div>
         <div>
           <dt className="text-black/60">Fingerprinted output</dt>
-          <dd className="m-0 font-medium">
-            {cert.fingerprint.present ? cert.fingerprint.method || 'Yes' : 'No'}
+          <dd className={`m-0 font-medium ${cert.fingerprint.present ? '' : 'text-amber-900'}`}>
+            {cert.fingerprint.present ? cert.fingerprint.method : 'Not disclosed in this legacy v1 certification'}
           </dd>
         </div>
         <div>

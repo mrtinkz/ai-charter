@@ -2,12 +2,12 @@
 
 Live site: [https://mrtinkz.github.io/ai-charter/](https://mrtinkz.github.io/ai-charter/)
 
-A public site for the Universal AI Charter: a governance charter built on disclosure instead of a development
-slowdown, plus a certification registry so companies can certify their models against it.
+A public site for the Universal AI Charter: a global governance charter built on speeding AI development up,
+verifiable disclosure, accountable ownership, and a certification registry.
 
-The charter argues AI development should speed up, not slow down, while every model and every operator discloses
-what it does, what it was trained on, and what has already gone wrong. It is a living document, revised as AI and
-its governance needs change.
+The charter says AI development should speed up, not slow down. It requires every model, agent, autonomous bot,
+developer, and operator to disclose what the system does, its training provenance, and recorded failures. AI
+systems expose their own machine-readable disclosure, while people and organizations remain accountable for it.
 
 ## What's in this site
 
@@ -15,7 +15,8 @@ its governance needs change.
   Governance & Disclosure, Accountability & Safety, Infrastructure & Data Centers, Global & Historical.
 - **Certify** (`/certify`) — a form for companies to generate a certification file for a model (company, version,
   status, training sources, agentic decision-making, hazard categories, yearly decision categorization and
-  sub-categorization, unintended consequences), and to upload/render an existing one.
+  sub-categorization, unintended consequences, and optional source-rights evidence), and to upload/render an
+  existing one.
 - **Registry** (`/registry`) — a searchable, filterable list of certified models, sourced from JSON files under
   [`src/data/certifications/`](src/data/certifications/).
 - **Placards** (`/placards`) — the hazard placard categories a certification can disclose, colour-coded by

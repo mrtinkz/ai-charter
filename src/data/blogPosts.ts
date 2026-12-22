@@ -105,7 +105,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Disclosure does what a regulator would otherwise have to do',
         paragraphs: [
-          'Instead of a single reviewing authority, the charter asks every model to self-disclose its origin, its training sources, and proof of that training through a certification. That certification states whether the model makes agentic decisions, what it was trained on, and what has already gone wrong, the way a HAZMAT placard tells a first responder what they are dealing with before they open the truck. This is the same instinct behind the EU AI Act\'s transparency duties (Future of Life Institute, 2024) and voluntary frameworks such as the NIST AI Risk Management Framework (National Institute of Standards and Technology, 2023).',
+          'The charter asks every model to expose a machine-readable self-disclosure through a certification. Developers and operators remain responsible for publishing, updating, and verifying it. The certification states whether the model makes agentic decisions, what it was trained on, and what has already gone wrong, the way a HAZMAT placard tells a first responder what they are dealing with before they open the truck. This is consistent with the broader transparency direction of the EU AI Act (Future of Life Institute, 2024) and voluntary frameworks such as the NIST AI Risk Management Framework (National Institute of Standards and Technology, 2023), without making either one the charter\'s authority.',
           'A rule enforced by one regulator can be captured, delayed, or ignored outside that regulator\'s reach. A disclosure standard that anyone can check does not depend on any single authority agreeing to enforce it.',
         ],
       },

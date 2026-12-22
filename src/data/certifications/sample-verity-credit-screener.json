@@ -11,7 +11,7 @@
   "agentSpecialization": "",
   "modalities": ["Text Generation"],
   "parameterScale": "13B",
-  "fingerprint": { "present": false, "method": "" },
+  "fingerprint": { "present": true, "method": "Cryptographically signed provenance metadata attached to every credit decision" },
   "trainingSources": "Historical loan performance data, applicant-provided financial documents, credit bureau feeds.",
   "agenticDecisionMaking": true,
   "hazardCategories": ["Agentic Decision-Making", "Data & Training Bias", "Unintended Consequences"],

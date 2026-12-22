@@ -11,8 +11,22 @@
   "agentSpecialization": "",
   "modalities": ["Image Understanding", "Text Generation"],
   "parameterScale": "24B",
-  "fingerprint": { "present": false, "method": "" },
+  "fingerprint": { "present": true, "method": "Signed provenance metadata on every generated diagnostic summary" },
   "trainingSources": "Public clinical trial registries, de-identified radiology datasets licensed from partner hospitals, peer-reviewed oncology literature.",
+  "sourceRightsEvidence": [
+    {
+      "sourceId": "partner-radiology-datasets",
+      "intendedUse": "Model training and evaluation",
+      "declarationState": "permission-declared",
+      "observedAt": "2026-01-10",
+      "declaredBy": "Lumen Health Labs data governance team",
+      "integrity": {
+        "algorithm": "sha256",
+        "value": "sample-only-not-a-real-evidence-hash"
+      },
+      "url": "https://lumen.example/source-rights/partner-radiology-datasets"
+    }
+  ],
   "agenticDecisionMaking": false,
   "hazardCategories": ["Data & Training Bias", "Unintended Consequences"],
   "complianceStandards": ["HIPAA (PHI)", "Sensitive PII", "SOC 2"],

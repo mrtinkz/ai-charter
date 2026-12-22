@@ -11,7 +11,7 @@
   "agentSpecialization": "",
   "modalities": ["Text Generation", "Image Understanding"],
   "parameterScale": "3B",
-  "fingerprint": { "present": false, "method": "" },
+  "fingerprint": { "present": true, "method": "Signed provenance metadata planned for every advisory output" },
   "trainingSources": "Open agronomy datasets, satellite imagery from public providers, regional soil surveys. Full source list to be published at launch.",
   "agenticDecisionMaking": false,
   "hazardCategories": ["Data & Training Bias"],

@@ -167,11 +167,38 @@ export const BOT_CATEGORY_DEFINITIONS: BotCategoryDefinition[] = [
 
 export const BOT_CATEGORIES = BOT_CATEGORY_DEFINITIONS.map((definition) => definition.value)
 
-// Charter governance article: "AI tokens must be fingerprinted to protect intellectual property."
+// Charter governance article: AI tokens and outputs must be fingerprinted for provenance.
 export interface FingerprintDisclosure {
+  /** Charter-compliant new certifications use true. False remains readable for backward-compatible v1 files. */
   present: boolean
-  /** How the fingerprint/watermark works, e.g. "Invisible token-pattern watermark". Empty when present is false. */
+  /** Method is required when present is true. Legacy files may use an empty method when present is false. */
   method: string
+}
+
+export const SOURCE_RIGHTS_DECLARATIONS = [
+  'permission-declared',
+  'restriction-declared',
+  'no-declaration-found',
+  'indeterminate',
+  'not-applicable',
+] as const
+
+export type SourceRightsDeclaration = (typeof SOURCE_RIGHTS_DECLARATIONS)[number]
+
+export interface SourceRightsIntegrity {
+  algorithm: string
+  value: string
+}
+
+// Organization-declared observation only. This is not proof of ownership, a license, or permission to use a source.
+export interface SourceRightsEvidence {
+  sourceId: string
+  intendedUse: string
+  declarationState: SourceRightsDeclaration
+  observedAt: string
+  declaredBy: string
+  integrity?: SourceRightsIntegrity
+  url?: string
 }
 
 // Capability disclosure: what the model/agent can actually produce or understand.
@@ -273,13 +300,66 @@ function isDecisionCategorization(value: unknown): value is DecisionCategorizati
 function isFingerprintDisclosure(value: unknown): value is FingerprintDisclosure {
   if (typeof value !== 'object' || value === null) return false
   const v = value as Record<string, unknown>
-  return typeof v.present === 'boolean' && typeof v.method === 'string'
+  return (
+    typeof v.present === 'boolean' &&
+    typeof v.method === 'string' &&
+    (!v.present || v.method.trim().length > 0)
+  )
 }
 
 function isCertificationSignature(value: unknown): value is CertificationSignature {
   if (typeof value !== 'object' || value === null) return false
   const v = value as Record<string, unknown>
   return typeof v.algorithm === 'string' && typeof v.publicKeyUrl === 'string' && typeof v.value === 'string'
+}
+
+function isIsoDate(value: unknown): value is string {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
+  const date = new Date(`${value}T00:00:00Z`)
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
+}
+
+function isHttpsUrl(value: unknown): value is string {
+  if (typeof value !== 'string' || !value.startsWith('https://')) return false
+  try {
+    return new URL(value).protocol === 'https:'
+  } catch {
+    return false
+  }
+}
+
+function isSourceRightsEvidence(value: unknown): value is SourceRightsEvidence {
+  if (typeof value !== 'object' || value === null) return false
+  const v = value as Record<string, unknown>
+  const integrity = v.integrity
+  const integrityRecord =
+    typeof integrity === 'object' && integrity !== null
+      ? (integrity as Record<string, unknown>)
+      : undefined
+  return (
+    typeof v.sourceId === 'string' &&
+    v.sourceId.trim().length > 0 &&
+    typeof v.intendedUse === 'string' &&
+    v.intendedUse.trim().length > 0 &&
+    typeof v.declarationState === 'string' &&
+    SOURCE_RIGHTS_DECLARATIONS.includes(v.declarationState as SourceRightsDeclaration) &&
+    isIsoDate(v.observedAt) &&
+    typeof v.declaredBy === 'string' &&
+    v.declaredBy.trim().length > 0 &&
+    (v.url === undefined || isHttpsUrl(v.url)) &&
+    (integrity === undefined ||
+      (integrityRecord !== undefined &&
+        typeof integrityRecord.algorithm === 'string' &&
+        integrityRecord.algorithm.trim().length > 0 &&
+        typeof integrityRecord.value === 'string' &&
+        integrityRecord.value.trim().length > 0))
+  )
+}
+
+function isSourceRightsEvidenceList(value: unknown): value is SourceRightsEvidence[] {
+  if (!Array.isArray(value) || !value.every(isSourceRightsEvidence)) return false
+  const sourceIds = value.map((evidence) => evidence.sourceId.trim())
+  return new Set(sourceIds).size === sourceIds.length
 }
 
 export interface Certification {
@@ -307,6 +387,8 @@ export interface Certification {
   parameterScale: string
   fingerprint: FingerprintDisclosure
   trainingSources: string
+  /** Organization-declared observations about source rights declarations. Optional and not legal proof. */
+  sourceRightsEvidence?: SourceRightsEvidence[]
   agenticDecisionMaking: boolean
   hazardCategories: HazardCategory[]
   /** Data-handling / regulatory standards the subject is certified to meet. Optional for backward compatibility. */
@@ -370,6 +452,7 @@ export function isCertification(value: unknown): value is Certification {
     typeof v.parameterScale === 'string' &&
     isFingerprintDisclosure(v.fingerprint) &&
     typeof v.trainingSources === 'string' &&
+    (v.sourceRightsEvidence === undefined || isSourceRightsEvidenceList(v.sourceRightsEvidence)) &&
     typeof v.agenticDecisionMaking === 'boolean' &&
     Array.isArray(v.hazardCategories) &&
     (v.complianceStandards === undefined ||
@@ -419,8 +502,9 @@ export const CERTIFICATION_SCHEMA_FIELDS: SchemaFieldDefinition[] = [
   { field: 'botCategory', type: 'string', description: 'Required when subjectType is "autonomous-bot": its operating domain, e.g. "civil", "military", "industrial". Empty otherwise.' },
   { field: 'modalities', type: 'string[]', description: 'Capabilities disclosed, e.g. "Text Generation". Open-ended, see /placards for the closest reference set.' },
   { field: 'parameterScale', type: 'string', description: 'Freeform training parameter scale, e.g. "7B", "1.8T", or "Undisclosed".' },
-  { field: 'fingerprint', type: '{ present: boolean, method: string }', description: 'Whether output is fingerprinted, and how.' },
+  { field: 'fingerprint', type: '{ present: boolean, method: string }', description: 'Charter-compliant new certifications set present to true and disclose a verifiable fingerprint method. False remains readable for older v1 files.' },
   { field: 'trainingSources', type: 'string', description: 'Disclosure of what the model or agent was trained on.' },
+  { field: 'sourceRightsEvidence', type: 'SourceRightsEvidence[]', description: 'Optional organization-declared observations for source rights declarations. Not legal proof, a license, or permission. URLs must use HTTPS.' },
   { field: 'agenticDecisionMaking', type: 'boolean', description: 'Whether the model or agent decides on its own, without a human confirming each decision.' },
   { field: 'hazardCategories', type: 'string[]', description: 'Hazard placard labels disclosed, HAZMAT-style. Open-ended, see /placards.' },
   { field: 'complianceStandards', type: 'string[]', description: 'Data-handling / regulatory standards the subject is certified to meet, e.g. "GDPR", "HIPAA (PHI)", "Classified / SECRET". Optional, open-ended.' },

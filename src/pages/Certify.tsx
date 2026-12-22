@@ -16,6 +16,7 @@ import {
   OPERATING_REGION_DEFINITIONS,
   OWNER_TYPE_LABELS,
   RISK_TIER_DEFINITIONS,
+  SOURCE_RIGHTS_DECLARATIONS,
   type Certification,
   type CertificationStatus,
   type CertificationSubjectType,
@@ -24,6 +25,8 @@ import {
   type Modality,
   type OwnerType,
   type RiskTier,
+  type SourceRightsDeclaration,
+  type SourceRightsEvidence,
 } from '../types/certification'
 
 const DECISION_CATEGORY_NAMES = Object.keys(DECISION_CATEGORIES) as DecisionCategory[]
@@ -43,9 +46,9 @@ const EMPTY_FORM: {
   botCategory: string
   modalities: Modality[]
   parameterScale: string
-  fingerprintPresent: boolean
   fingerprintMethod: string
   trainingSources: string
+  sourceRightsEvidence: SourceRightsEvidence[]
   agenticDecisionMaking: boolean
   hazardCategories: string[]
   complianceStandards: string[]
@@ -75,9 +78,9 @@ const EMPTY_FORM: {
   botCategory: '',
   modalities: [],
   parameterScale: '',
-  fingerprintPresent: false,
   fingerprintMethod: '',
   trainingSources: '',
+  sourceRightsEvidence: [],
   agenticDecisionMaking: false,
   hazardCategories: [],
   complianceStandards: [],
@@ -115,9 +118,9 @@ function certificationToForm(cert: Certification): CertifyForm {
     botCategory: cert.botCategory ?? EMPTY_FORM.botCategory,
     modalities: cert.modalities ?? EMPTY_FORM.modalities,
     parameterScale: cert.parameterScale ?? EMPTY_FORM.parameterScale,
-    fingerprintPresent: cert.fingerprint?.present ?? EMPTY_FORM.fingerprintPresent,
     fingerprintMethod: cert.fingerprint?.method ?? EMPTY_FORM.fingerprintMethod,
     trainingSources: cert.trainingSources ?? EMPTY_FORM.trainingSources,
+    sourceRightsEvidence: cert.sourceRightsEvidence ?? EMPTY_FORM.sourceRightsEvidence,
     agenticDecisionMaking: cert.agenticDecisionMaking ?? EMPTY_FORM.agenticDecisionMaking,
     hazardCategories: cert.hazardCategories ?? EMPTY_FORM.hazardCategories,
     complianceStandards: cert.complianceStandards ?? EMPTY_FORM.complianceStandards,
@@ -153,6 +156,16 @@ export default function Certify() {
   const isOtherCategory = newCategory === OTHER_CATEGORY
 
   const [modalityCustom, setModalityCustom] = useState('')
+  const [sourceEvidenceDraft, setSourceEvidenceDraft] = useState({
+    sourceId: '',
+    intendedUse: '',
+    declarationState: 'indeterminate' as SourceRightsDeclaration,
+    observedAt: '',
+    declaredBy: '',
+    integrityAlgorithm: '',
+    integrityValue: '',
+    url: '',
+  })
 
   function toggleModality(modality: Modality) {
     setForm((prev) => ({
@@ -172,6 +185,72 @@ export default function Certify() {
 
   function removeModality(modality: Modality) {
     setForm((prev) => ({ ...prev, modalities: prev.modalities.filter((m) => m !== modality) }))
+  }
+
+  function addSourceRightsEvidence() {
+    const sourceId = sourceEvidenceDraft.sourceId.trim()
+    const intendedUse = sourceEvidenceDraft.intendedUse.trim()
+    const declaredBy = sourceEvidenceDraft.declaredBy.trim()
+    const url = sourceEvidenceDraft.url.trim()
+    const integrityAlgorithm = sourceEvidenceDraft.integrityAlgorithm.trim()
+    const integrityValue = sourceEvidenceDraft.integrityValue.trim()
+
+    if (!sourceId || !intendedUse || !sourceEvidenceDraft.observedAt || !declaredBy) {
+      setFormError('Complete source ID, intended use, observed date, and declaring organization.')
+      return
+    }
+    if (url) {
+      try {
+        if (!url.startsWith('https://') || new URL(url).protocol !== 'https:') throw new Error('not-https')
+      } catch {
+        setFormError('Source-rights evidence URLs must use https.')
+        return
+      }
+    }
+    if ((integrityAlgorithm && !integrityValue) || (!integrityAlgorithm && integrityValue)) {
+      setFormError('Provide both the integrity algorithm and value, or leave both empty.')
+      return
+    }
+    if (form.sourceRightsEvidence.some((evidence) => evidence.sourceId === sourceId)) {
+      setFormError('Each disclosed training source can have one source-rights evidence record.')
+      return
+    }
+
+    setForm((prev) => ({
+      ...prev,
+      sourceRightsEvidence: [
+        ...prev.sourceRightsEvidence,
+        {
+          sourceId,
+          intendedUse,
+          declarationState: sourceEvidenceDraft.declarationState,
+          observedAt: sourceEvidenceDraft.observedAt,
+          declaredBy,
+          ...(integrityAlgorithm
+            ? { integrity: { algorithm: integrityAlgorithm, value: integrityValue } }
+            : {}),
+          ...(url ? { url } : {}),
+        },
+      ],
+    }))
+    setSourceEvidenceDraft({
+      sourceId: '',
+      intendedUse: '',
+      declarationState: 'indeterminate',
+      observedAt: '',
+      declaredBy: '',
+      integrityAlgorithm: '',
+      integrityValue: '',
+      url: '',
+    })
+    setFormError('')
+  }
+
+  function removeSourceRightsEvidence(index: number) {
+    setForm((prev) => ({
+      ...prev,
+      sourceRightsEvidence: prev.sourceRightsEvidence.filter((_, evidenceIndex) => evidenceIndex !== index),
+    }))
   }
 
   function addDecisionCategorization() {
@@ -215,14 +294,18 @@ export default function Certify() {
       setFormError('Select the operating domain for the autonomous bot.')
       return
     }
+    if (!form.fingerprintMethod.trim()) {
+      setFormError('Disclose how AI tokens and outputs are fingerprinted and verified.')
+      return
+    }
     if (form.endDate && form.endDate < form.effectiveDate) {
       setFormError('End date cannot be before the effective date.')
       return
     }
 
     const {
-      fingerprintPresent,
       fingerprintMethod,
+      sourceRightsEvidence,
       signatureAlgorithm,
       signaturePublicKeyUrl,
       signatureValue,
@@ -235,7 +318,8 @@ export default function Certify() {
       schema: 'ai-charter-certification-v1',
       ...rest,
       certificationId,
-      fingerprint: { present: fingerprintPresent, method: fingerprintPresent ? fingerprintMethod : '' },
+      fingerprint: { present: true, method: fingerprintMethod.trim() },
+      ...(sourceRightsEvidence.length > 0 ? { sourceRightsEvidence } : {}),
       ...(riskTier ? { riskTier } : {}),
       ...(signatureValue.trim()
         ? {
@@ -304,7 +388,7 @@ export default function Certify() {
         <h1 className="text-3xl font-semibold m-0">Certify a model, agent, or autonomous bot</h1>
         <p className="mt-2 text-black/70">
           Certification is a contract: it names who owns and built the model, agent, or autonomous bot, where it
-          originates, what it is capable of, its scale, whether it fingerprints its output, whether it makes agentic
+          originates, what it is capable of, its scale, how it fingerprints its output, whether it makes agentic
           decisions, and what unintended consequences have been reported. Fill in the form to download a
           certification file, or upload one to render it below.
         </p>
@@ -566,23 +650,16 @@ export default function Certify() {
 
         <fieldset className="flex flex-col gap-2">
           <legend className="text-sm mb-1">Fingerprinting</legend>
-          <label className="flex items-center gap-2 text-sm">
-            <input
-              type="checkbox"
-              checked={form.fingerprintPresent}
-              onChange={(e) => setForm({ ...form, fingerprintPresent: e.target.checked })}
-            />
-            Output carries a fingerprint or watermark
-          </label>
-          {form.fingerprintPresent && (
-            <input
-              required
-              placeholder="How is it fingerprinted? e.g. Invisible token-pattern watermark"
-              value={form.fingerprintMethod}
-              onChange={(e) => setForm({ ...form, fingerprintMethod: e.target.value })}
-              className="border border-slate-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
-            />
-          )}
+          <p className="text-xs text-black/70 m-0">
+            Required. Disclose how AI tokens and outputs carry a durable, verifiable provenance signal.
+          </p>
+          <input
+            required
+            placeholder="Fingerprint, signature, watermark, or equivalent method and verification"
+            value={form.fingerprintMethod}
+            onChange={(e) => setForm({ ...form, fingerprintMethod: e.target.value })}
+            className="border border-slate-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+          />
         </fieldset>
 
         <label className="flex flex-col gap-1 text-sm">
@@ -595,6 +672,145 @@ export default function Certify() {
             className="border border-slate-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
           />
         </label>
+
+        <fieldset className="flex flex-col gap-3">
+          <legend className="text-sm mb-1">Source rights evidence (optional)</legend>
+          <p className="text-xs text-black/70 m-0">
+            Organization-declared observation only. This is not legal proof, a license, or permission to use a source.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label className="flex flex-col gap-1 text-sm">
+              Source ID
+              <input
+                value={sourceEvidenceDraft.sourceId}
+                onChange={(e) =>
+                  setSourceEvidenceDraft((prev) => ({ ...prev, sourceId: e.target.value }))
+                }
+                placeholder="Stable identifier from the source disclosure"
+                className="border border-slate-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+              />
+            </label>
+            <label className="flex flex-col gap-1 text-sm">
+              Intended use
+              <input
+                value={sourceEvidenceDraft.intendedUse}
+                onChange={(e) =>
+                  setSourceEvidenceDraft((prev) => ({ ...prev, intendedUse: e.target.value }))
+                }
+                placeholder="e.g. Model training"
+                className="border border-slate-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+              />
+            </label>
+            <label className="flex flex-col gap-1 text-sm">
+              Declaration observed
+              <select
+                value={sourceEvidenceDraft.declarationState}
+                onChange={(e) =>
+                  setSourceEvidenceDraft((prev) => ({
+                    ...prev,
+                    declarationState: e.target.value as SourceRightsDeclaration,
+                  }))
+                }
+                className="border border-slate-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+              >
+                {SOURCE_RIGHTS_DECLARATIONS.map((state) => (
+                  <option key={state} value={state}>
+                    {state.replaceAll('-', ' ')}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="flex flex-col gap-1 text-sm">
+              Date observed
+              <input
+                type="date"
+                value={sourceEvidenceDraft.observedAt}
+                onChange={(e) =>
+                  setSourceEvidenceDraft((prev) => ({ ...prev, observedAt: e.target.value }))
+                }
+                className="border border-slate-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+              />
+            </label>
+            <label className="flex flex-col gap-1 text-sm sm:col-span-2">
+              Declared by
+              <input
+                value={sourceEvidenceDraft.declaredBy}
+                onChange={(e) =>
+                  setSourceEvidenceDraft((prev) => ({ ...prev, declaredBy: e.target.value }))
+                }
+                placeholder="Organization or responsible role"
+                className="border border-slate-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+              />
+            </label>
+            <label className="flex flex-col gap-1 text-sm">
+              Integrity algorithm (optional)
+              <input
+                value={sourceEvidenceDraft.integrityAlgorithm}
+                onChange={(e) =>
+                  setSourceEvidenceDraft((prev) => ({ ...prev, integrityAlgorithm: e.target.value }))
+                }
+                placeholder="e.g. sha256 or ed25519"
+                className="border border-slate-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+              />
+            </label>
+            <label className="flex flex-col gap-1 text-sm">
+              Integrity value (optional)
+              <input
+                value={sourceEvidenceDraft.integrityValue}
+                onChange={(e) =>
+                  setSourceEvidenceDraft((prev) => ({ ...prev, integrityValue: e.target.value }))
+                }
+                placeholder="Hash or signature value"
+                className="border border-slate-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+              />
+            </label>
+            <label className="flex flex-col gap-1 text-sm sm:col-span-2">
+              Evidence URL (optional, HTTPS)
+              <input
+                type="url"
+                value={sourceEvidenceDraft.url}
+                onChange={(e) =>
+                  setSourceEvidenceDraft((prev) => ({ ...prev, url: e.target.value }))
+                }
+                placeholder="https://example.org/source-evidence"
+                className="border border-slate-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+              />
+            </label>
+          </div>
+          <button
+            type="button"
+            onClick={addSourceRightsEvidence}
+            className="self-start border border-blue-600 text-blue-600 font-medium px-4 py-2 rounded hover:bg-blue-50"
+          >
+            Add source evidence
+          </button>
+          {form.sourceRightsEvidence.length > 0 && (
+            <ul className="flex flex-col gap-2 list-none p-0 m-0">
+              {form.sourceRightsEvidence.map((evidence, index) => (
+                <li key={`${evidence.sourceId}-${evidence.observedAt}-${index}`} className="bg-blue-50 rounded p-3 text-sm">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="font-medium m-0">{evidence.sourceId}</p>
+                      <p className="text-black/70 m-0">
+                        {evidence.declarationState.replaceAll('-', ' ')} on {evidence.observedAt} for{' '}
+                        {evidence.intendedUse}
+                      </p>
+                      <p className="text-black/60 m-0">Declared by {evidence.declaredBy}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => removeSourceRightsEvidence(index)}
+                      aria-label={`Remove source evidence ${evidence.sourceId}`}
+                      className="text-blue-700 font-semibold"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </fieldset>
 
         <label className="flex items-center gap-2 text-sm">
           <input
