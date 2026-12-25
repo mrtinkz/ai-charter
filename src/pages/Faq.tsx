@@ -15,6 +15,30 @@ const FAQ_ITEMS = [
     a: 'No. AI development should speed up, not slow down. Faster development and wider use reveal deficiencies sooner, while disclosure makes those deficiencies visible and helps people fix them.',
   },
   {
+    q: 'Is this project a protest, political campaign, or movement?',
+    a: 'No. It is an open-source project. Anyone can read, use, copy, fork, discuss, criticize, or propose a change to it through the public repository. Changes can be reviewed in the open before they are merged. The project offers a charter, certifications, public disclosures, labels, and a registry. It does not organize people against a company, ask them to stop buying a service, or ask a government to punish anyone.',
+  },
+  {
+    q: 'Who controls this open-source project?',
+    a: 'The repository is public and its license governs how the project can be used and shared. The project follows normal open-source practice: anyone can inspect it, file an issue, open a pull request, fork it, or maintain a compatible copy. Repository maintainers review proposed changes, but no one must accept the charter, certification, or labels to use the open-source work.',
+  },
+  {
+    q: 'Does a link mean the charter agrees with that source?',
+    a: 'No. A link can help readers check where a claim or event came from. It does not mean the charter agrees with every statement, action, license, target, or opinion from that source.',
+  },
+  {
+    q: 'Does a blog post become charter policy?',
+    a: 'No. A blog post is commentary. It may explain an event or test an idea. A principle becomes charter policy only when it appears in the published charter after an open, reviewable change. A popular post, a famous person, or a protest does not make a claim true.',
+  },
+  {
+    q: 'How should governments and other public bodies read this project?',
+    a: 'They should read it as a voluntary, open-source set of ideas and practices. It is not a law, court finding, official accusation, or request to investigate or punish anyone. Governments, companies, and researchers should check the claims themselves and use only what they judge useful.',
+  },
+  {
+    q: 'How does the charter judge a risky or disputed practice?',
+    a: 'It asks plain questions: What specific action caused or could cause harm? Who is responsible? What evidence exists? Can disclosure or a narrower remedy work? A prediction or opinion alone does not justify restricting AI development as a whole.',
+  },
+  {
     q: 'Why disclosure instead of stricter review before release?',
     a: 'Disclosure is the charter\'s primary safeguard because it remains open, inspectable, and fast. A model must state what it can decide, what it was trained on, and what has already gone wrong. Additional review must be targeted, time-bounded, evidence-based, and necessary for a specific risk.',
   },
@@ -67,7 +91,7 @@ export default function Faq() {
     <div className="flex flex-col gap-8">
       <Seo
         title="FAQ"
-        description="Answers on AI danger, why this is a charter not a law, the 1:8 to 1:15 human-in-the-loop ratio, and why disclosure beats a development slowdown."
+        description="Plain answers explaining that the Universal AI Charter is open-source voluntary guidance, not a protest, campaign, law, accusation, or request to punish anyone."
         path="/faq"
       />
       <JsonLd data={faqJsonLd} />

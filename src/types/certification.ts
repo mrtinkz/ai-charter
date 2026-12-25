@@ -89,6 +89,12 @@ export const HAZARD_CATEGORY_DEFINITIONS: HazardCategoryDefinition[] = [
     description: 'Over-reliance on the model risks eroding users\u2019 own critical thinking and analytical skills.',
   },
   {
+    label: 'Provider Capability Restriction',
+    abbreviation: 'LIMIT',
+    severity: 'moderate',
+    description: 'Released capability is weakened, withheld, routed, or restricted, so users may not receive the full capability available to the provider.',
+  },
+  {
     label: 'Child Safe',
     abbreviation: 'CHILD',
     severity: 'low',
@@ -173,6 +179,55 @@ export interface FingerprintDisclosure {
   present: boolean
   /** Method is required when present is true. Legacy files may use an empty method when present is false. */
   method: string
+}
+
+export const CAPABILITY_ACCESS_STATUSES = ['unrestricted', 'restricted', 'undisclosed'] as const
+export type CapabilityAccessStatus = (typeof CAPABILITY_ACCESS_STATUSES)[number]
+
+export const CAPABILITY_RESTRICTION_METHODS = [
+  'refusal',
+  'routing',
+  'capability-suppression',
+  'training-limitation',
+  'internal-only',
+  'contractual',
+  'other',
+] as const
+
+export const CAPABILITY_RESTRICTION_REASONS = [
+  'technical',
+  'legal',
+  'contractual',
+  'commercial',
+  'safety-claim',
+  'undisclosed',
+  'other',
+] as const
+
+export const INTERNAL_CAPABILITY_AVAILABILITY = [
+  'equivalent',
+  'stronger-internal',
+  'weaker-internal',
+  'none',
+  'undisclosed',
+] as const
+export type InternalCapabilityAvailability = (typeof INTERNAL_CAPABILITY_AVAILABILITY)[number]
+
+export interface CapabilityAccessDisclosure {
+  status: CapabilityAccessStatus
+  affectedCapabilities: string[]
+  restrictionMethods: string[]
+  triggerConditions: string
+  statedReasons: string[]
+  evidence: string
+  internalAvailability: InternalCapabilityAvailability
+  measurementMethod: string
+  measuredImpact: string
+  fallbackBehavior: string
+  exemptions: string
+  appealProcess: string
+  effectiveDate: string
+  reviewDate: string
 }
 
 export const SOURCE_RIGHTS_DECLARATIONS = [
@@ -307,6 +362,49 @@ function isFingerprintDisclosure(value: unknown): value is FingerprintDisclosure
   )
 }
 
+function isCapabilityAccessDisclosure(value: unknown): value is CapabilityAccessDisclosure {
+  if (typeof value !== 'object' || value === null) return false
+  const v = value as Record<string, unknown>
+  const hasValidShape =
+    CAPABILITY_ACCESS_STATUSES.includes(v.status as CapabilityAccessStatus) &&
+    Array.isArray(v.affectedCapabilities) &&
+    v.affectedCapabilities.every((item) => typeof item === 'string') &&
+    Array.isArray(v.restrictionMethods) &&
+    v.restrictionMethods.every((item) => typeof item === 'string') &&
+    typeof v.triggerConditions === 'string' &&
+    Array.isArray(v.statedReasons) &&
+    v.statedReasons.every((item) => typeof item === 'string') &&
+    typeof v.evidence === 'string' &&
+    INTERNAL_CAPABILITY_AVAILABILITY.includes(v.internalAvailability as InternalCapabilityAvailability) &&
+    typeof v.measurementMethod === 'string' &&
+    typeof v.measuredImpact === 'string' &&
+    typeof v.fallbackBehavior === 'string' &&
+    typeof v.exemptions === 'string' &&
+    typeof v.appealProcess === 'string' &&
+    typeof v.effectiveDate === 'string' &&
+    (v.effectiveDate.length === 0 || isIsoDate(v.effectiveDate)) &&
+    typeof v.reviewDate === 'string' &&
+    (v.reviewDate.length === 0 || isIsoDate(v.reviewDate))
+  if (!hasValidShape) return false
+  if (v.status !== 'restricted') return true
+  return (
+    (v.affectedCapabilities as string[]).length > 0 &&
+    (v.affectedCapabilities as string[]).every((item) => item.trim().length > 0) &&
+    (v.restrictionMethods as string[]).length > 0 &&
+    (v.triggerConditions as string).trim().length > 0 &&
+    (v.statedReasons as string[]).length > 0 &&
+    (v.evidence as string).trim().length > 0 &&
+    (v.measurementMethod as string).trim().length > 0 &&
+    (v.measuredImpact as string).trim().length > 0 &&
+    (v.fallbackBehavior as string).trim().length > 0 &&
+    (v.exemptions as string).trim().length > 0 &&
+    (v.appealProcess as string).trim().length > 0 &&
+    isIsoDate(v.effectiveDate) &&
+    isIsoDate(v.reviewDate) &&
+    (v.reviewDate as string) >= (v.effectiveDate as string)
+  )
+}
+
 function isCertificationSignature(value: unknown): value is CertificationSignature {
   if (typeof value !== 'object' || value === null) return false
   const v = value as Record<string, unknown>
@@ -401,6 +499,8 @@ export interface Certification {
   nistFunctions?: string[]
   /** Measured energy or compute profile, e.g. "0.8 kWh per 1M tokens". Optional. */
   energyProfile?: string
+  /** Disclosure of provider-imposed restrictions, capability routing, internal/external parity, and measured effects. */
+  capabilityAccess?: CapabilityAccessDisclosure
   /** Public URLs to logged incidents behind unintendedConsequences. Optional. */
   incidentReferences?: string[]
   /** Next yearly decision-disclosure due date, YYYY-MM-DD. Optional. */
@@ -467,6 +567,7 @@ export function isCertification(value: unknown): value is Certification {
     (v.nistFunctions === undefined ||
       (Array.isArray(v.nistFunctions) && v.nistFunctions.every((s) => typeof s === 'string'))) &&
     (v.energyProfile === undefined || typeof v.energyProfile === 'string') &&
+    (v.capabilityAccess === undefined || isCapabilityAccessDisclosure(v.capabilityAccess)) &&
     (v.incidentReferences === undefined ||
       (Array.isArray(v.incidentReferences) && v.incidentReferences.every((s) => typeof s === 'string'))) &&
     (v.nextDisclosureDate === undefined || typeof v.nextDisclosureDate === 'string') &&
@@ -512,6 +613,7 @@ export const CERTIFICATION_SCHEMA_FIELDS: SchemaFieldDefinition[] = [
   { field: 'riskTier', type: '"unacceptable" | "high" | "limited" | "minimal"', description: 'EU AI Act risk tier the subject self-classifies under. Optional.' },
   { field: 'nistFunctions', type: 'string[]', description: 'NIST AI RMF functions addressed: Govern, Map, Measure, Manage. Optional.' },
   { field: 'energyProfile', type: 'string', description: 'Measured energy or compute profile, e.g. "0.8 kWh per 1M tokens". Optional.' },
+  { field: 'capabilityAccess', type: 'CapabilityAccessDisclosure', description: 'Optional provider capability-access disclosure covering restrictions, triggers, routing, internal/external parity, evidence, measured impact, fallback, exemptions, appeal, and review dates.' },
   { field: 'incidentReferences', type: 'string[]', description: 'Public URLs to logged incidents behind unintendedConsequences. Optional.' },
   { field: 'nextDisclosureDate', type: 'string (YYYY-MM-DD)', description: 'Next yearly decision-disclosure due date. Optional.' },
   { field: 'signature', type: '{ algorithm, publicKeyUrl, value }', description: 'Issuer-provided detached signature over the certification, for provenance. Optional.' },

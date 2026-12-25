@@ -199,6 +199,115 @@ export default function CertificationCard({ cert, isSample }: { cert: Certificat
         </section>
       )}
 
+      {cert.capabilityAccess && (
+        <section className="mt-5 border border-slate-200 rounded-lg p-4">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h3 className="text-sm font-semibold m-0">Provider capability access</h3>
+              <p className="text-xs text-black/60 m-0 mt-1">
+                Restrictions, routing, internal parity, evidence, and measured impact.
+              </p>
+            </div>
+            <span
+              className={`text-xs font-semibold uppercase tracking-wide rounded px-2 py-1 ${
+                cert.capabilityAccess.status === 'unrestricted'
+                  ? 'bg-emerald-50 text-emerald-700'
+                  : cert.capabilityAccess.status === 'restricted'
+                    ? 'bg-amber-50 text-amber-700'
+                    : 'bg-slate-100 text-black/60'
+              }`}
+            >
+              {cert.capabilityAccess.status}
+            </span>
+          </div>
+          <dl className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+            <div>
+              <dt className="text-black/60">Internal availability</dt>
+              <dd className="m-0 font-medium">{cert.capabilityAccess.internalAvailability}</dd>
+            </div>
+            {cert.capabilityAccess.effectiveDate && (
+              <div>
+                <dt className="text-black/60">Effective date</dt>
+                <dd className="m-0 font-medium">{cert.capabilityAccess.effectiveDate}</dd>
+              </div>
+            )}
+            {cert.capabilityAccess.reviewDate && (
+              <div>
+                <dt className="text-black/60">Review date</dt>
+                <dd
+                  className={`m-0 font-medium ${
+                    cert.capabilityAccess.reviewDate < today ? 'text-rose-700' : ''
+                  }`}
+                >
+                  {cert.capabilityAccess.reviewDate}
+                  {cert.capabilityAccess.reviewDate < today && ' (overdue)'}
+                </dd>
+              </div>
+            )}
+            {cert.capabilityAccess.affectedCapabilities.length > 0 && (
+              <div className="sm:col-span-2">
+                <dt className="text-black/60">Affected capabilities</dt>
+                <dd className="m-0">{cert.capabilityAccess.affectedCapabilities.join(', ')}</dd>
+              </div>
+            )}
+            {cert.capabilityAccess.restrictionMethods.length > 0 && (
+              <div>
+                <dt className="text-black/60">Methods</dt>
+                <dd className="m-0">{cert.capabilityAccess.restrictionMethods.join(', ')}</dd>
+              </div>
+            )}
+            {cert.capabilityAccess.triggerConditions && (
+              <div className="sm:col-span-2">
+                <dt className="text-black/60">Trigger conditions</dt>
+                <dd className="m-0">{cert.capabilityAccess.triggerConditions}</dd>
+              </div>
+            )}
+            {cert.capabilityAccess.statedReasons.length > 0 && (
+              <div>
+                <dt className="text-black/60">Stated reasons</dt>
+                <dd className="m-0">{cert.capabilityAccess.statedReasons.join(', ')}</dd>
+              </div>
+            )}
+            {cert.capabilityAccess.evidence && (
+              <div className="sm:col-span-2">
+                <dt className="text-black/60">Evidence</dt>
+                <dd className="m-0 break-words">{cert.capabilityAccess.evidence}</dd>
+              </div>
+            )}
+            {cert.capabilityAccess.measurementMethod && (
+              <div className="sm:col-span-2">
+                <dt className="text-black/60">Measurement method</dt>
+                <dd className="m-0">{cert.capabilityAccess.measurementMethod}</dd>
+              </div>
+            )}
+            {cert.capabilityAccess.measuredImpact && (
+              <div className="sm:col-span-2">
+                <dt className="text-black/60">Measured impact</dt>
+                <dd className="m-0">{cert.capabilityAccess.measuredImpact}</dd>
+              </div>
+            )}
+            {cert.capabilityAccess.fallbackBehavior && (
+              <div className="sm:col-span-2">
+                <dt className="text-black/60">Fallback behavior</dt>
+                <dd className="m-0">{cert.capabilityAccess.fallbackBehavior}</dd>
+              </div>
+            )}
+            {cert.capabilityAccess.exemptions && (
+              <div className="sm:col-span-2">
+                <dt className="text-black/60">Exemptions</dt>
+                <dd className="m-0">{cert.capabilityAccess.exemptions}</dd>
+              </div>
+            )}
+            {cert.capabilityAccess.appealProcess && (
+              <div className="sm:col-span-2">
+                <dt className="text-black/60">Appeal process</dt>
+                <dd className="m-0">{cert.capabilityAccess.appealProcess}</dd>
+              </div>
+            )}
+          </dl>
+        </section>
+      )}
+
       <dl className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
         <div>
           <dt className="text-black/60">Training parameter scale</dt>

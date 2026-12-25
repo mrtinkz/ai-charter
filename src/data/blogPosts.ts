@@ -7,6 +7,7 @@ export interface BlogPostSource {
   /** Full APA 7 reference string, e.g. "Stanford HAI. (2025). The 2025 AI Index report...". */
   citation: string
   url: string
+  linkText?: string
 }
 
 export interface BlogPost {
@@ -16,12 +17,80 @@ export interface BlogPost {
   dek: string
   datePublished: string
   dateModified: string
+  /** Search terms emitted in metadata only. */
+  keywords?: string[]
   sections: BlogPostSection[]
   /** APA-style references shown at the end of the post. Optional: only posts making factual claims carry them. */
   sources?: BlogPostSource[]
 }
 
 export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: 'ai-development-access-belongs-to-the-public',
+    title: 'AI Development Access Belongs to the Public',
+    description:
+      'Why model providers must not turn speculative misuse claims into exclusive control over AI development knowledge and compute efficiency.',
+    dek: 'AI is a tool. Restrict harmful conduct, not the public ability to understand and build the tool.',
+    datePublished: '2026-12-24',
+    dateModified: '2026-12-24',
+    keywords: [
+      'DeClaude',
+      'de-Claude',
+      'AI research restrictions',
+      'LLM pretraining',
+      'compute multipliers',
+      'open AI research',
+    ],
+    sections: [
+      {
+        paragraphs: [
+          'A calculator does not become responsible for a fraudulent calculation. A car does not become responsible for a driver who causes a crash. AI belongs in the same category. It is a tool, and responsibility must attach to conduct, consequences, and accountable people.',
+          'This distinction matters when a provider limits how people may use a released system to study, reproduce, or improve AI. A provider may call that a safeguard. The Universal AI Charter asks a different first question: is this a restriction on harmful conduct, or a restriction on the capability itself?',
+          'This article presents the charter\'s policy position and analysis. It does not allege unlawful conduct, a legal violation, or facts about any unnamed provider.',
+        ],
+      },
+      {
+        heading: 'Capability is not misconduct',
+        paragraphs: [
+          'Research into training data, model architecture, optimization, and compute efficiency is development knowledge. It can help students learn, universities test ideas, public institutions evaluate claims, and competitors build alternatives.',
+          'That knowledge may support misuse later. The same can be said about cars, cryptography, chemistry, or software. The charter\'s position is that possible misuse does not by itself justify denying the underlying knowledge.',
+          'Possible future misuse is not the same as proven present harm. The charter does not criminalize use, development, or distribution merely because AI is involved. It attaches responsibility to defined conduct and resulting harm.',
+        ],
+      },
+      {
+        heading: 'Efficiency broadens access',
+        paragraphs: [
+          'A method that makes a model use less compute is not automatically a threat. It can lower the cost of university research, public infrastructure, accessibility tools, health research, and independent model development.',
+          'Calling every efficiency gain a danger changes the debate before evidence enters it. Internal access may then differ from released access without that difference being visible or measurable.',
+          'The charter instead treats efficiency knowledge as public technical progress. If someone uses that knowledge to cause harm, the conduct must be disclosed, investigated, and addressed.',
+        ],
+      },
+      {
+        heading: 'Disclosure must expose the gate',
+        paragraphs: [
+          'A released model can have a meaningful limit that is not obvious to its user. It can refuse a domain, weaken an answer, route a request to an older model, or withhold knowledge available to internal researchers.',
+          'Those differences must be disclosed. Users should know the affected capability, model version, trigger, fallback behavior, exemptions, stated reason, effective date, review date, and appeal process.',
+          'A provider should also distinguish technical limits, legal duties, contract terms, and commercial interests. A commercial interest should not be accepted as a safety justification without supporting evidence.',
+        ],
+      },
+      {
+        heading: 'Keep the charter line clear',
+        paragraphs: [
+          'AI development should speed up, not slow down. Faster development exposes deficiencies earlier and gives more people the ability to challenge weak systems, hidden assumptions, and concentrated power.',
+          'The charter already manages harmful consequences through disclosure, incidents, certification, accountability, and remedy. It does not create a higher class of companies entitled to decide who may understand or build the tool.',
+          'Open access is not an exemption from responsibility. It is a refusal to convert predicted misuse into exclusive control over knowledge.',
+        ],
+      },
+    ],
+    sources: [
+      {
+        citation:
+          'MITNC project. (2026, December 19). DeClaude protest licensing response [Cited for context, not endorsed].',
+        url: 'https://github.com/the-shop/mitnc/wiki',
+        linkText: 'View source',
+      },
+    ],
+  },
   {
     slug: 'agentic-ai-risk-needs-labels-not-slowdowns',
     title: 'Agentic AI Risk: Why Every Autonomous AI Decision Needs a Label',

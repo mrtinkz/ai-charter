@@ -6,7 +6,7 @@ export default function Home() {
     <div className="flex flex-col gap-10">
       <Seo
         title="AI Dangers, AI Safety & Agentic AI Risk, in Plain Language"
-        description="Is AI dangerous? A universal charter on AI dangers, AI safety, and agentic AI risk. Plain-language principles for responsible AI, AI governance, and AI regulation through disclosure and certification, not a development slowdown."
+        description="Open-source, voluntary AI guidance on AI danger, safety, and governance through disclosure and certification. Not a protest, campaign, law, accusation, or enforcement request."
         path="/"
       />
       <section>

@@ -16,6 +16,7 @@ export default function BlogPost() {
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.description,
+    ...(post.keywords && post.keywords.length > 0 ? { keywords: post.keywords.join(', ') } : {}),
     datePublished: post.datePublished,
     dateModified: post.dateModified,
     author: {
@@ -33,7 +34,12 @@ export default function BlogPost() {
 
   return (
     <article className="flex flex-col gap-6 max-w-2xl">
-      <Seo title={post.title} description={post.description} path={`/blog/${post.slug}`} />
+      <Seo
+        title={post.title}
+        description={post.description}
+        keywords={post.keywords}
+        path={`/blog/${post.slug}`}
+      />
       <JsonLd data={blogPostJsonLd} />
       <div>
         <Link to="/blog" className="text-sm text-blue-600 font-medium">
@@ -44,7 +50,7 @@ export default function BlogPost() {
         <p className="text-black/50 text-xs mt-2 m-0">
           By Vikram Palakurthi ·{' '}
           <time dateTime={post.datePublished}>
-            {new Date(post.datePublished).toLocaleDateString('en-US', {
+            {new Date(`${post.datePublished}T00:00:00`).toLocaleDateString('en-US', {
               year: 'numeric',
               month: 'long',
               day: 'numeric',
@@ -75,7 +81,7 @@ export default function BlogPost() {
                   rel="noopener noreferrer"
                   className="text-blue-600 break-words"
                 >
-                  {source.url}
+                  {source.linkText ?? source.url}
                 </a>
               </li>
             ))}

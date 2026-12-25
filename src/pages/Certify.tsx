@@ -6,9 +6,13 @@ import MultiSelectField from '../components/MultiSelectField'
 import { Seo } from '../components/Seo'
 import {
   BOT_CATEGORY_DEFINITIONS,
+  CAPABILITY_ACCESS_STATUSES,
+  CAPABILITY_RESTRICTION_METHODS,
+  CAPABILITY_RESTRICTION_REASONS,
   COMPLIANCE_STANDARD_DEFINITIONS,
   DECISION_CATEGORIES,
   HAZARD_CATEGORY_DEFINITIONS,
+  INTERNAL_CAPABILITY_AVAILABILITY,
   isCertification,
   MODALITIES,
   newCertificationId,
@@ -18,10 +22,12 @@ import {
   RISK_TIER_DEFINITIONS,
   SOURCE_RIGHTS_DECLARATIONS,
   type Certification,
+  type CapabilityAccessStatus,
   type CertificationStatus,
   type CertificationSubjectType,
   type DecisionCategorization,
   type DecisionCategory,
+  type InternalCapabilityAvailability,
   type Modality,
   type OwnerType,
   type RiskTier,
@@ -56,6 +62,20 @@ const EMPTY_FORM: {
   riskTier: '' | RiskTier
   nistFunctions: string[]
   energyProfile: string
+  capabilityAccessStatus: '' | CapabilityAccessStatus
+  capabilityAffected: string
+  capabilityMethods: string[]
+  capabilityTriggers: string
+  capabilityReasons: string[]
+  capabilityEvidence: string
+  capabilityInternalAvailability: '' | InternalCapabilityAvailability
+  capabilityMeasurement: string
+  capabilityImpact: string
+  capabilityFallback: string
+  capabilityExemptions: string
+  capabilityAppeal: string
+  capabilityEffectiveDate: string
+  capabilityReviewDate: string
   incidentReferences: string[]
   nextDisclosureDate: string
   signatureAlgorithm: string
@@ -88,6 +108,20 @@ const EMPTY_FORM: {
   riskTier: '',
   nistFunctions: [],
   energyProfile: '',
+  capabilityAccessStatus: '',
+  capabilityAffected: '',
+  capabilityMethods: [],
+  capabilityTriggers: '',
+  capabilityReasons: [],
+  capabilityEvidence: '',
+  capabilityInternalAvailability: '',
+  capabilityMeasurement: '',
+  capabilityImpact: '',
+  capabilityFallback: '',
+  capabilityExemptions: '',
+  capabilityAppeal: '',
+  capabilityEffectiveDate: '',
+  capabilityReviewDate: '',
   incidentReferences: [],
   nextDisclosureDate: '',
   signatureAlgorithm: '',
@@ -128,6 +162,21 @@ function certificationToForm(cert: Certification): CertifyForm {
     riskTier: cert.riskTier ?? EMPTY_FORM.riskTier,
     nistFunctions: cert.nistFunctions ?? EMPTY_FORM.nistFunctions,
     energyProfile: cert.energyProfile ?? EMPTY_FORM.energyProfile,
+    capabilityAccessStatus: cert.capabilityAccess?.status ?? EMPTY_FORM.capabilityAccessStatus,
+    capabilityAffected: cert.capabilityAccess?.affectedCapabilities.join(', ') ?? EMPTY_FORM.capabilityAffected,
+    capabilityMethods: cert.capabilityAccess?.restrictionMethods ?? EMPTY_FORM.capabilityMethods,
+    capabilityTriggers: cert.capabilityAccess?.triggerConditions ?? EMPTY_FORM.capabilityTriggers,
+    capabilityReasons: cert.capabilityAccess?.statedReasons ?? EMPTY_FORM.capabilityReasons,
+    capabilityEvidence: cert.capabilityAccess?.evidence ?? EMPTY_FORM.capabilityEvidence,
+    capabilityInternalAvailability:
+      cert.capabilityAccess?.internalAvailability ?? EMPTY_FORM.capabilityInternalAvailability,
+    capabilityMeasurement: cert.capabilityAccess?.measurementMethod ?? EMPTY_FORM.capabilityMeasurement,
+    capabilityImpact: cert.capabilityAccess?.measuredImpact ?? EMPTY_FORM.capabilityImpact,
+    capabilityFallback: cert.capabilityAccess?.fallbackBehavior ?? EMPTY_FORM.capabilityFallback,
+    capabilityExemptions: cert.capabilityAccess?.exemptions ?? EMPTY_FORM.capabilityExemptions,
+    capabilityAppeal: cert.capabilityAccess?.appealProcess ?? EMPTY_FORM.capabilityAppeal,
+    capabilityEffectiveDate: cert.capabilityAccess?.effectiveDate ?? EMPTY_FORM.capabilityEffectiveDate,
+    capabilityReviewDate: cert.capabilityAccess?.reviewDate ?? EMPTY_FORM.capabilityReviewDate,
     incidentReferences: cert.incidentReferences ?? EMPTY_FORM.incidentReferences,
     nextDisclosureDate: cert.nextDisclosureDate ?? EMPTY_FORM.nextDisclosureDate,
     signatureAlgorithm: cert.signature?.algorithm ?? EMPTY_FORM.signatureAlgorithm,
@@ -298,6 +347,46 @@ export default function Certify() {
       setFormError('Disclose how AI tokens and outputs are fingerprinted and verified.')
       return
     }
+    if (!form.capabilityAccessStatus) {
+      setFormError('Disclose whether released capability is restricted, unrestricted, or undisclosed.')
+      return
+    }
+    if (!form.capabilityInternalAvailability) {
+      setFormError('Disclose internal availability of the affected capabilities.')
+      return
+    }
+    if (form.capabilityAccessStatus === 'restricted') {
+      if (
+        !form.capabilityAffected.trim() ||
+        form.capabilityMethods.length === 0 ||
+        !form.capabilityTriggers.trim() ||
+        form.capabilityReasons.length === 0 ||
+        !form.capabilityEvidence.trim() ||
+        !form.capabilityMeasurement.trim() ||
+        !form.capabilityImpact.trim()
+      ) {
+        setFormError('Restricted capability requires affected capabilities, methods, triggers, reasons, evidence, measurement, and measured impact.')
+        return
+      }
+      if (
+        !form.capabilityFallback.trim() ||
+        !form.capabilityExemptions.trim() ||
+        !form.capabilityAppeal.trim() ||
+        !form.capabilityEffectiveDate ||
+        !form.capabilityReviewDate
+      ) {
+        setFormError('Restricted capability requires fallback, exemptions, appeal, effective date, and review date disclosures.')
+        return
+      }
+    }
+    if (
+      form.capabilityEffectiveDate &&
+      form.capabilityReviewDate &&
+      form.capabilityReviewDate < form.capabilityEffectiveDate
+    ) {
+      setFormError('Capability restriction review date cannot be before its effective date.')
+      return
+    }
     if (form.endDate && form.endDate < form.effectiveDate) {
       setFormError('End date cannot be before the effective date.')
       return
@@ -310,8 +399,23 @@ export default function Certify() {
       signaturePublicKeyUrl,
       signatureValue,
       riskTier,
+      capabilityAccessStatus,
+      capabilityAffected,
+      capabilityMethods,
+      capabilityTriggers,
+      capabilityReasons,
+      capabilityEvidence,
+      capabilityInternalAvailability,
+      capabilityMeasurement,
+      capabilityImpact,
+      capabilityFallback,
+      capabilityExemptions,
+      capabilityAppeal,
+      capabilityEffectiveDate,
+      capabilityReviewDate,
       ...rest
     } = form
+    if (!capabilityAccessStatus || !capabilityInternalAvailability) return
     // Immutable: keep the existing id when editing an uploaded certification, mint one only when absent.
     const certificationId = form.certificationId || newCertificationId()
     const cert: Certification = {
@@ -321,6 +425,25 @@ export default function Certify() {
       fingerprint: { present: true, method: fingerprintMethod.trim() },
       ...(sourceRightsEvidence.length > 0 ? { sourceRightsEvidence } : {}),
       ...(riskTier ? { riskTier } : {}),
+      capabilityAccess: {
+        status: capabilityAccessStatus,
+        affectedCapabilities: capabilityAffected
+          .split(',')
+          .map((item) => item.trim())
+          .filter(Boolean),
+        restrictionMethods: capabilityMethods,
+        triggerConditions: capabilityTriggers.trim(),
+        statedReasons: capabilityReasons,
+        evidence: capabilityEvidence.trim(),
+        internalAvailability: capabilityInternalAvailability,
+        measurementMethod: capabilityMeasurement.trim(),
+        measuredImpact: capabilityImpact.trim(),
+        fallbackBehavior: capabilityFallback.trim(),
+        exemptions: capabilityExemptions.trim(),
+        appealProcess: capabilityAppeal.trim(),
+        effectiveDate: capabilityEffectiveDate,
+        reviewDate: capabilityReviewDate,
+      },
       ...(signatureValue.trim()
         ? {
             signature: {
@@ -563,6 +686,191 @@ export default function Certify() {
             />
           </label>
         </div>
+
+        <fieldset className="flex flex-col gap-4 border border-slate-200 rounded-lg p-4">
+          <legend className="text-sm font-medium px-1">Provider capability access</legend>
+          <p className="text-xs text-black/70 m-0">
+            Disclose provider-imposed restrictions, routing, internal/external capability differences, evidence, and measured effects.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label className="flex flex-col gap-1 text-sm">
+              Access status
+              <select
+                required
+                value={form.capabilityAccessStatus}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    capabilityAccessStatus: e.target.value as '' | CapabilityAccessStatus,
+                  })
+                }
+                className="border border-slate-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+              >
+                <option value="">Select status</option>
+                {CAPABILITY_ACCESS_STATUSES.map((status) => (
+                  <option key={status} value={status}>
+                    {status}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="flex flex-col gap-1 text-sm">
+              Internal capability
+              <select
+                required
+                value={form.capabilityInternalAvailability}
+                onChange={(e) =>
+                  setForm({
+                    ...form,
+                    capabilityInternalAvailability:
+                      e.target.value as '' | InternalCapabilityAvailability,
+                  })
+                }
+                className="border border-slate-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+              >
+                <option value="">Select internal availability</option>
+                {INTERNAL_CAPABILITY_AVAILABILITY.map((availability) => (
+                  <option key={availability} value={availability}>
+                    {availability}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          {form.capabilityAccessStatus === 'restricted' && (
+            <>
+              <label className="flex flex-col gap-1 text-sm">
+                Affected capabilities
+                <input
+                  required
+                  placeholder="Comma-separated, e.g. model architecture, optimizer research, scaling"
+                  value={form.capabilityAffected}
+                  onChange={(e) => setForm({ ...form, capabilityAffected: e.target.value })}
+                  className="border border-slate-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                />
+              </label>
+              <MultiSelectField
+                legend="Restriction methods"
+                help="Select every disclosed mechanism."
+                options={CAPABILITY_RESTRICTION_METHODS.map((label) => ({ label }))}
+                values={form.capabilityMethods}
+                onChange={(next) => setForm((prev) => ({ ...prev, capabilityMethods: next }))}
+                allowCustom
+                customLabel="Add another restriction method"
+              />
+              <label className="flex flex-col gap-1 text-sm">
+                Trigger conditions
+                <textarea
+                  required
+                  rows={3}
+                  placeholder="Topics, classifiers, user groups, request patterns, or other conditions that activate the restriction"
+                  value={form.capabilityTriggers}
+                  onChange={(e) => setForm({ ...form, capabilityTriggers: e.target.value })}
+                  className="border border-slate-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                />
+              </label>
+              <MultiSelectField
+                legend="Stated reasons"
+                help="Separate the provider's stated reason categories. A stated claim is not proof."
+                options={CAPABILITY_RESTRICTION_REASONS.map((label) => ({ label }))}
+                values={form.capabilityReasons}
+                onChange={(next) => setForm((prev) => ({ ...prev, capabilityReasons: next }))}
+                allowCustom
+                customLabel="Add another reason"
+              />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label className="flex flex-col gap-1 text-sm">
+                  Evidence
+                  <textarea
+                    required
+                    rows={3}
+                    placeholder="Evidence, publication, experiment, or public reference; state when none exists"
+                    value={form.capabilityEvidence}
+                    onChange={(e) => setForm({ ...form, capabilityEvidence: e.target.value })}
+                    className="border border-slate-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                  />
+                </label>
+                <label className="flex flex-col gap-1 text-sm">
+                  Measurement method
+                  <textarea
+                    required
+                    rows={3}
+                    placeholder="How restriction coverage, false positives, refusals, or routing were measured"
+                    value={form.capabilityMeasurement}
+                    onChange={(e) => setForm({ ...form, capabilityMeasurement: e.target.value })}
+                    className="border border-slate-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                  />
+                </label>
+                <label className="flex flex-col gap-1 text-sm">
+                  Measured impact
+                  <textarea
+                    required
+                    rows={3}
+                    placeholder="Measured result, including false-positive or impact figures"
+                    value={form.capabilityImpact}
+                    onChange={(e) => setForm({ ...form, capabilityImpact: e.target.value })}
+                    className="border border-slate-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                  />
+                </label>
+                <label className="flex flex-col gap-1 text-sm">
+                  Fallback behavior
+                  <textarea
+                    required
+                    rows={3}
+                    placeholder="Refusal, older model, reduced response, no fallback, or another behavior"
+                    value={form.capabilityFallback}
+                    onChange={(e) => setForm({ ...form, capabilityFallback: e.target.value })}
+                    className="border border-slate-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                  />
+                </label>
+                <label className="flex flex-col gap-1 text-sm">
+                  Exemptions
+                  <textarea
+                    required
+                    rows={3}
+                    placeholder="People, organizations, programs, uses, or none"
+                    value={form.capabilityExemptions}
+                    onChange={(e) => setForm({ ...form, capabilityExemptions: e.target.value })}
+                    className="border border-slate-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                  />
+                </label>
+                <label className="flex flex-col gap-1 text-sm">
+                  Appeal process
+                  <textarea
+                    required
+                    rows={3}
+                    placeholder="How users challenge a restriction or false positive"
+                    value={form.capabilityAppeal}
+                    onChange={(e) => setForm({ ...form, capabilityAppeal: e.target.value })}
+                    className="border border-slate-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                  />
+                </label>
+                <label className="flex flex-col gap-1 text-sm">
+                  Effective date
+                  <input
+                    required
+                    type="date"
+                    value={form.capabilityEffectiveDate}
+                    onChange={(e) => setForm({ ...form, capabilityEffectiveDate: e.target.value })}
+                    className="border border-slate-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                  />
+                </label>
+                <label className="flex flex-col gap-1 text-sm">
+                  Review date
+                  <input
+                    required
+                    type="date"
+                    min={form.capabilityEffectiveDate || undefined}
+                    value={form.capabilityReviewDate}
+                    onChange={(e) => setForm({ ...form, capabilityReviewDate: e.target.value })}
+                    className="border border-slate-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                  />
+                </label>
+              </div>
+            </>
+          )}
+        </fieldset>
 
         {form.subjectType === 'agent' && (
           <label className="flex flex-col gap-1 text-sm">

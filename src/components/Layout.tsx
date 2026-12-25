@@ -118,7 +118,8 @@ export default function Layout() {
 
       <footer className="border-t border-slate-200 text-sm text-black/70">
         <div className="mx-auto max-w-4xl px-4 py-6">
-          A global, plain-language guide to AI development. Not legal advice, not a government filing.
+          Open-source charter and voluntary guidance. Not legal advice, a protest, a campaign, or an accusation.
+          Links do not imply agreement.
         </div>
       </footer>
     </div>

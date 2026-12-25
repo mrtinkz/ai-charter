@@ -15,6 +15,22 @@
   "trainingSources": "Utility company outage logs, weather feeds, and public grid load datasets, disclosed in full in the vendor filing.",
   "agenticDecisionMaking": true,
   "hazardCategories": ["Agentic Decision-Making", "Public Infrastructure Control", "Autonomous Operation"],
+  "capabilityAccess": {
+    "status": "unrestricted",
+    "affectedCapabilities": [],
+    "restrictionMethods": [],
+    "triggerConditions": "",
+    "statedReasons": [],
+    "evidence": "No provider-imposed restriction has been declared for version 1.4.0.",
+    "internalAvailability": "equivalent",
+    "measurementMethod": "Release behavior compared with the provider's internal evaluation endpoint across supported research and development tasks.",
+    "measuredImpact": "No capability difference detected in the sample evaluation.",
+    "fallbackBehavior": "None disclosed.",
+    "exemptions": "Not applicable.",
+    "appealProcess": "Report capability differences through the public certification registry.",
+    "effectiveDate": "",
+    "reviewDate": "2026-12-01"
+  },
   "decisionCategorization": [
     { "category": "Public Infrastructure", "subcategory": "Utility Dispatch" },
     { "category": "Public Infrastructure", "subcategory": "Emergency Response" }

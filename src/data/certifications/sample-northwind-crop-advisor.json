@@ -15,6 +15,22 @@
   "trainingSources": "Open agronomy datasets, satellite imagery from public providers, regional soil surveys. Full source list to be published at launch.",
   "agenticDecisionMaking": false,
   "hazardCategories": ["Data & Training Bias"],
+  "capabilityAccess": {
+    "status": "unrestricted",
+    "affectedCapabilities": [],
+    "restrictionMethods": [],
+    "triggerConditions": "",
+    "statedReasons": [],
+    "evidence": "No provider-imposed restriction has been declared for the planned release.",
+    "internalAvailability": "equivalent",
+    "measurementMethod": "Pre-release behavior will be compared across public and internal evaluation runs.",
+    "measuredImpact": "Not yet measured; planned measurement before public release.",
+    "fallbackBehavior": "No capability fallback planned.",
+    "exemptions": "Not applicable.",
+    "appealProcess": "Submit capability findings through the Northwind public certification contact.",
+    "effectiveDate": "",
+    "reviewDate": "2026-06-01"
+  },
   "decisionCategorization": [
     { "category": "Agriculture", "subcategory": "Crop Advisory" },
     { "category": "Agriculture", "subcategory": "Yield Prediction" }

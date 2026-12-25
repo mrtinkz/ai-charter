@@ -9,12 +9,13 @@ interface SeoProps {
   /** Page title, rendered as "{title} | Universal AI Charter". */
   title: string
   description: string
+  keywords?: string[]
   /** Route path starting with "/", e.g. "/charter". */
   path: string
 }
 
 /** Emits per-route title, description, canonical, and OG/Twitter tags into the document head at build and runtime. */
-export function Seo({ title, description, path }: SeoProps) {
+export function Seo({ title, description, keywords, path }: SeoProps) {
   const fullTitle = `${title} | ${SITE_NAME}`
   const url = `${SITE_URL}${path}`
 
@@ -22,6 +23,7 @@ export function Seo({ title, description, path }: SeoProps) {
     <Head>
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
+      {keywords && keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
       <link rel="canonical" href={url} />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
