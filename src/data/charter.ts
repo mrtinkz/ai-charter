@@ -98,9 +98,9 @@ export const CHARTER_SECTIONS: CharterSection[] = [
   {
     id: 'global-historical',
     title: 'Global & Historical',
-    intro: "AI's arrival is significant enough to call for global coordination, not a single nation's policy.",
+    intro: 'AI affects people across borders. These principles apply equally to all people, public bodies, and organizations.',
     articles: [
-      'AI and the knowledge required to build it must be democratized as soon as possible so no country or company holds supremacy over them, an imbalance history shows can concentrate power and lead to conflict.',
+      'People and organizations may create, operate, secure, and maintain their own AI systems. AI development knowledge must remain open for study, verification, competition, and independent development. A creator’s duty to maintain and secure its own system must not become a claim to exclusive control over AI development. Any restriction must name the prohibited conduct, evidence of harm, responsible party, remedy, review date, and appeal process.',
       'Some already speak of an AI era the way BCE and CE once marked a turn in history. This charter does not assert a new calendar; it uses that comparison only to signal how large a turning point AI is.',
       'This charter is global guidance meant to ensure balance. It is not a national policy or a binding law.',
     ],

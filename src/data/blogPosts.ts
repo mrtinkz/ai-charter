@@ -152,30 +152,30 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: 'ai-governance-without-a-single-regulator',
-    title: 'AI Governance in 2026: Why No Single Country or Company Should Write the Rules',
+    title: 'AI Governance Across Borders: Disclosure, Certification, and Open Knowledge',
     description:
-      'AI governance explained through disclosure and certification instead of one national regulator: why the charter treats democratized AI access as a safeguard, not just a growth goal.',
-    dek: 'Governance built around one gatekeeper is fragile. Governance built around disclosure scales.',
+      'AI governance explained through disclosure and certification: how the charter combines creator responsibility, open development knowledge, and voluntary standards across borders.',
+    dek: 'Governance through disclosure and certification can apply across borders without choosing one authority.',
     datePublished: '2026-09-22',
-    dateModified: '2026-09-25',
+    dateModified: '2026-12-25',
     sections: [
       {
         paragraphs: [
-          'Most AI governance proposals still assume a single body will eventually write the rules: one country\'s regulator, one bloc\'s law, one company\'s internal policy adopted as a default standard. In 2024 alone, bodies including the OECD, the EU, and the UN released AI governance frameworks centered on transparency and trustworthiness (Stanford HAI, 2025). The charter takes a different starting point. It is written as global guidance, not a national policy or a binding law, and it argues that no single country should hold supremacy over AI at all.',
+          'AI governance spans laws, organizations, providers, and technical standards. The charter does not choose one of them as the global authority. It is written as voluntary guidance that can apply across borders through disclosure, certification, and accountable conduct.',
         ],
       },
       {
-        heading: 'Why concentration is the risk, not the technology',
+        heading: 'Creator control has a boundary',
         paragraphs: [
-          'The charter draws a direct historical comparison: an imbalance where one power holds a decisive technological advantage over others has, in the past, been a path toward conflict between great powers. Its answer is to democratize AI as fast as possible, so that advantage never concentrates in one place long enough to matter.',
-          'That is also why the charter treats access as a governance tool, not just an economic one. AI reaching ordinary people, universities, and public institutions, not only large companies, is itself a check on any one actor cornering the technology.',
+          'A creator may control, secure, and maintain the AI systems it operates. That control must not become exclusive control over the knowledge needed to study, reproduce, improve, or independently build AI.',
+          'Open knowledge and independent development create alternatives and inspection opportunities. They do not remove responsibility for specific harmful conduct or excuse an operator from disclosure and remedy.',
         ],
       },
       {
         heading: 'Disclosure does what a regulator would otherwise have to do',
         paragraphs: [
           'The charter asks every model to expose a machine-readable self-disclosure through a certification. Developers and operators remain responsible for publishing, updating, and verifying it. The certification states whether the model makes agentic decisions, what it was trained on, and what has already gone wrong, the way a HAZMAT placard tells a first responder what they are dealing with before they open the truck. This is consistent with the broader transparency direction of the EU AI Act (Future of Life Institute, 2024) and voluntary frameworks such as the NIST AI Risk Management Framework (National Institute of Standards and Technology, 2023), without making either one the charter\'s authority.',
-          'A rule enforced by one regulator can be captured, delayed, or ignored outside that regulator\'s reach. A disclosure standard that anyone can check does not depend on any single authority agreeing to enforce it.',
+          'A disclosure standard that people can inspect can support governance across borders without making one authority the owner of the entire system.',
         ],
       },
       {
@@ -194,11 +194,6 @@ export const BLOG_POSTS: BlogPost[] = [
         citation:
           'National Institute of Standards and Technology. (2023). AI Risk Management Framework (AI RMF 1.0). U.S. Department of Commerce.',
         url: 'https://www.nist.gov/itl/ai-risk-management-framework',
-      },
-      {
-        citation:
-          'Stanford HAI. (2025). The 2025 AI Index report. Stanford Institute for Human-Centered Artificial Intelligence.',
-        url: 'https://hai.stanford.edu/ai-index/2025-ai-index-report',
       },
     ],
   },

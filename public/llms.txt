@@ -58,8 +58,9 @@ bot, developer, and operator to disclose what the system does, its training prov
   reporting of unintended consequences, the way a product recall works.
 - Infrastructure & Data Centers: AI data centers should be public companies, with independently verified ownership and operating disclosures,
   disclosed power and automation data, harnessed waste heat, no special subsidies.
-- Global & Historical: rapid democratization of AI so no single country holds supremacy over it, and this charter
-  itself as global guidance, not a national law.
+- Global & Historical: creators control and maintain their own systems, while AI development knowledge remains
+  open for study, verification, competition, and independent development. This charter is global guidance, not
+  a national law.
 
 ## Pages
 
@@ -73,7 +74,7 @@ bot, developer, and operator to disclose what the system does, its training prov
 - FAQ: /ai-charter/faq
 - Blog (index): /ai-charter/blog
   - Agentic AI risk and why every autonomous decision needs a label: /ai-charter/blog/agentic-ai-risk-needs-labels-not-slowdowns
-  - AI governance without a single country or company writing the rules: /ai-charter/blog/ai-governance-without-a-single-regulator
+  - AI governance across borders through disclosure, certification, and open knowledge: /ai-charter/blog/ai-governance-without-a-single-regulator
   - Is AI dangerous? Why we regulate new technology instead of banning it: /ai-charter/blog/why-ai-development-should-not-slow-down
   - AI development access, provider capability disclosure, and open research: /ai-charter/blog/ai-development-access-belongs-to-the-public
 

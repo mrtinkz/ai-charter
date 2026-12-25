@@ -55,9 +55,10 @@ export default function Home() {
           </p>
         </div>
         <div className="bg-blue-50 rounded-lg p-5">
-          <h2 className="text-lg font-semibold m-0">No single country in charge</h2>
+          <h2 className="text-lg font-semibold m-0">Open knowledge, accountable systems</h2>
           <p className="mt-2 text-sm text-black/70 m-0">
-            AI should be democratized quickly so no one nation holds supremacy over it.
+            Creators may secure their own AI systems while development knowledge remains open for study and
+            independent development.
           </p>
         </div>
       </section>
