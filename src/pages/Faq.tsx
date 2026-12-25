@@ -20,7 +20,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'Who controls this open-source project?',
-    a: 'The repository is public and its license governs how the project can be used and shared. The project follows normal open-source practice: anyone can inspect it, file an issue, open a pull request, fork it, or maintain a compatible copy. Repository maintainers review proposed changes, but no one must accept the charter, certification, or labels to use the open-source work.',
+    a: 'The repository is public. The software is licensed under MIT, and the site content is licensed under CC BY 4.0. Anyone can inspect the project, file an issue, open a pull request, fork it, or maintain a compatible copy under those licenses. Repository maintainers review proposed changes, but no one must accept the charter, certification, or labels to use the licensed work.',
   },
   {
     q: 'Does a link mean the charter agrees with that source?',
@@ -91,7 +91,7 @@ export default function Faq() {
     <div className="flex flex-col gap-8">
       <Seo
         title="FAQ"
-        description="Plain answers explaining that the Universal AI Charter is open-source voluntary guidance, not a protest, campaign, law, accusation, or request to punish anyone."
+        description="Plain answers about the Universal AI Charter as an open-source, voluntary project. It is not a protest or campaign, and links do not imply endorsement."
         path="/faq"
       />
       <JsonLd data={faqJsonLd} />

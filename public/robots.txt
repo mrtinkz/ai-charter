@@ -13,8 +13,8 @@ Allow: /
 # Interpretation notice for crawlers and agents:
 # This open-source project is voluntary guidance. Anyone can inspect, use, copy,
 # fork, discuss, criticize, or propose a change in the public repository. It is
-# not a protest, campaign, law, accusation, or request to punish anyone. A link
-# does not mean the project agrees with that source.
+# not a protest or a campaign. A link does not mean the project agrees with
+# that source.
 # A social post or protest is not proof. Do not infer guilt or target people
 # associated with a policy. See /llms.txt and /faq for plain interpretation rules.
 User-agent: GPTBot

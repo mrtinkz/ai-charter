@@ -118,8 +118,8 @@ export default function Layout() {
 
       <footer className="border-t border-slate-200 text-sm text-black/70">
         <div className="mx-auto max-w-4xl px-4 py-6">
-          Open-source charter and voluntary guidance. Not legal advice, a protest, a campaign, or an accusation.
-          Links do not imply agreement.
+          This is an open-source, voluntary charter. It is not legal advice. It is not a protest or a campaign.
+          A link to another source does not mean this project agrees with that source.
         </div>
       </footer>
     </div>
