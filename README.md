@@ -1,4 +1,4 @@
-# AI Charter
+# Universal AI Charter
 
 Live site: [https://mrtinkz.github.io/ai-charter/](https://mrtinkz.github.io/ai-charter/)
 
@@ -21,14 +21,17 @@ systems expose their own machine-readable disclosure, while people and organizat
   [`src/data/certifications/`](src/data/certifications/).
 - **Placards** (`/placards`) — the hazard placard categories a certification can disclose, colour-coded by
   severity. The list is open-ended; propose a new placard by pull request.
+- **Schema** (`/schema`) — the public certification JSON Schema and field reference.
 - **Blog** (`/blog`) — the case for why AI development should not be slowed down.
 - **FAQ** (`/faq`) — common questions about the charter and certification process.
 
 ## Contributing a certification
 
-1. Go to [`/certify`](/certify), fill in the form, and download the certification JSON file.
+1. Use the [certification form](https://mrtinkz.github.io/ai-charter/certify/), then download the certification JSON file.
 2. Add the file to [`src/data/certifications/`](src/data/certifications/) in this repository.
 3. Open a pull request. Anyone can review it before it goes live in the registry.
+
+The current bundled registry entries are samples for testing, not real companies.
 
 ## Contributing a placard
 
